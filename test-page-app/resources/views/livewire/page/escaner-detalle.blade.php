@@ -5,43 +5,59 @@
 
         <!-- Contenido principal -->
         <div class="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 mt-20">
-            <div class="max-w-3xl w-full bg-white shadow-xl rounded-3xl p-8">
+            <div class="max-w-3xl w-full bg-white shadow-2xl rounded-3xl p-10">
                 <!-- Encabezado -->
-                <div class="text-center mb-8">
+                <div class="text-center mb-10">
                     <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Resultados del Escaneo</h1>
-                    <p class="mt-4 text-gray-600 leading-relaxed">
+                    <p class="mt-3 text-gray-600 leading-relaxed">
                         Hemos analizado tu archivo/URL en busca de virus, malware y amenazas.
-                        A continuación, verás el estado detallado del escaneo.
+                        Aquí tienes el estado detallado del escaneo.
                     </p>
                 </div>
 
                 <!-- Estado general -->
-                <div class="flex flex-col items-center mb-8">
+                <div class="flex flex-col items-center mb-10">
                     <div class="relative">
-                        <div
-                            class="w-32 h-32 rounded-full border-8 border-blue-100 flex items-center justify-center animate-spin-slow">
-                            <div
-                                class="w-24 h-24 rounded-full border-8 border-blue-600 flex items-center justify-center">
-                                <span class="text-xl font-bold text-blue-700">95%</span>
+                        <div class="w-32 h-32 rounded-full border-8 border-blue-100 flex items-center justify-center animate-spin-slow">
+                            <div class="w-24 h-24 rounded-full border-8 border-blue-600 flex items-center justify-center">
+                                <span class="text-xl font-bold text-blue-700">100%</span>
                             </div>
                         </div>
-                        <p class="mt-4 text-lg font-semibold text-green-600">Nivel Seguro</p>
+                        <p class="mt-4 text-lg font-semibold text-green-600">Seguro</p>
                     </div>
                 </div>
 
-                <!-- Detalles de escaneo -->
+                <!-- Detalles del proyecto -->
                 <div class="space-y-4">
-                    <!-- Archivo -->
-                    <div class="flex items-center justify-between bg-gray-50 rounded-xl p-4 shadow-sm">
-                        <span class="font-medium text-gray-800">Archivo:</span>
-                        <span class="text-gray-600">documento.pdf</span>
-                    </div>
+                    @if($proyecto->resource_type === 'file')
+                        <!-- Nombre del archivo -->
+                        <div class="flex items-center justify-between bg-gray-50 rounded-xl p-4 shadow-sm">
+                            <span class="font-medium text-gray-800">Archivo:</span>
+                            <span class="text-gray-600">{{ $proyecto->file_name }}</span>
+                        </div>
 
-                    <!-- Tamaño -->
-                    <div class="flex items-center justify-between bg-gray-50 rounded-xl p-4 shadow-sm">
-                        <span class="font-medium text-gray-800">Tamaño:</span>
-                        <span class="text-gray-600">2.4 MB</span>
-                    </div>
+                        <!-- Tipo -->
+                        <div class="flex items-center justify-between bg-gray-50 rounded-xl p-4 shadow-sm">
+                            <span class="font-medium text-gray-800">Tipo:</span>
+                            <span class="text-gray-600">{{ strtoupper($proyecto->file_type) }}</span>
+                        </div>
+
+                        <!-- Link de descarga -->
+                        <div class="flex items-center justify-between bg-gray-50 rounded-xl p-4 shadow-sm">
+                            <span class="font-medium text-gray-800">Descargar:</span>
+                            <a href="{{ asset('storage/' . $proyecto->file_path) }}" target="_blank"
+                               class="text-blue-600 underline">Ver archivo</a>
+                        </div>
+
+                    @else
+                        <!-- URL -->
+                        <div class="flex items-center justify-between bg-gray-50 rounded-xl p-4 shadow-sm">
+                            <span class="font-medium text-gray-800">URL:</span>
+                            <a href="{{ $proyecto->link }}" target="_blank" class="text-blue-600 underline">
+                                {{ $proyecto->link }}
+                            </a>
+                        </div>
+                    @endif
 
                     <!-- Estado -->
                     <div class="flex items-center justify-between bg-gray-50 rounded-xl p-4 shadow-sm">
@@ -51,7 +67,7 @@
                 </div>
 
                 <!-- Amenazas detectadas -->
-                <div class="mt-8">
+                <div class="mt-10">
                     <h2 class="text-xl font-semibold text-gray-900 mb-4">Detalles de Seguridad</h2>
                     <ul class="space-y-3">
                         <li class="flex items-center justify-between bg-green-50 rounded-lg p-3">
@@ -62,19 +78,23 @@
                             <span class="text-gray-800">Spyware</span>
                             <span class="text-green-600 font-semibold">No detectado</span>
                         </li>
-                        <li class="flex items-center justify-between bg-yellow-50 rounded-lg p-3">
-                            <span class="text-gray-800">PUP (Programas potencialmente no deseados)</span>
-                            <span class="text-yellow-600 font-semibold">1 sospechoso</span>
+                        <li class="flex items-center justify-between bg-green-50 rounded-lg p-3">
+                            <span class="text-gray-800">Phishing</span>
+                            <span class="text-green-600 font-semibold">No detectado</span>
+                        </li>
+                        <li class="flex items-center justify-between bg-green-50 rounded-lg p-3">
+                            <span class="text-gray-800">PUP (Programas no deseados)</span>
+                            <span class="text-green-600 font-semibold">No detectado</span>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Botón -->
-                <div class="mt-10 flex justify-center">
-                    <button
-                        class="bg-blue-600 text-white px-8 py-3 rounded-xl shadow-md hover:bg-blue-700 transition transform hover:scale-105">
-                        Escanear otro archivo
-                    </button>
+                <div class="mt-12 flex justify-center">
+                    <a href="{{ route('escaner') }}"
+                       class="bg-blue-600 text-white px-8 py-3 rounded-xl shadow-md hover:bg-blue-700 transition transform hover:scale-105">
+                        Escanear otro archivo / URL
+                    </a>
                 </div>
             </div>
         </div>

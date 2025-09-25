@@ -20,5 +20,5 @@ Route::middleware([
 
     Route::get('/dashboard', Welcome::class)->name('dashboard');
     Route::get('/escaner', Escaner::class)->name('escaner');
-    Route::get('/escaner-detalle', EscanerDetalle::class)->name('escaner-detalle');
+    Route::get('/escaner-detalle/{id}', EscanerDetalle::class)->name('escaner-detalle');
 });
