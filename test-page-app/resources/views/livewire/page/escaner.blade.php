@@ -33,7 +33,8 @@
 
             <!-- Contenido dinámico -->
             <div x-show="tab === 'file'" class="flex flex-col items-center space-y-4 w-full">
-                <form wire:submit.prevent="subir_archivo" class="w-full flex flex-col items-center space-y-4">
+                <form wire:submit.prevent="subir_archivo" enctype="multipart/form-data"
+                    class="w-full flex flex-col items-center space-y-4">
                     <input type="file" wire:model="archivo"
                         class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
 

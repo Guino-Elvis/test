@@ -18,4 +18,11 @@ class Proyecto extends Model
         'link',
         'resource_type',
     ];
+
+        // Relación: Un proyecto tiene un scan principal
+    public function scan()
+    {
+        return $this->hasOne(Scan::class);
+    }
+
 }
